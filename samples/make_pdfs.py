@@ -57,3 +57,10 @@ if __name__ == "__main__":
            holder="BO Holdings Overseas SA", company="Blue Orchid Trading Ltd",
            iban="GB33 BUKB 2020 1555 5555 55", tax_id="GB123456789",
            country="United Kingdom", email="finance@blueorchid.co.uk")
+
+    # Edge case: company name matches the sanctions / denied-parties list
+    # ("crimson petro") -> BLOCKER -> REJECTED + human escalation.
+    letter("pdf_sanctions_hit.pdf",
+           holder="Crimson Petro GmbH", company="Crimson Petro GmbH",
+           iban="DE89 3704 0044 0532 0130 00", tax_id="DE123456789",
+           country="Germany", email="ops@crimsonpetro.example")
