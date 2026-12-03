@@ -461,3 +461,41 @@ function fmtTime(iso) {
 // default example for a friendly first impression
 $("#example-select").value = "good";
 $("#example-select").dispatchEvent(new Event("change"));
+
+/* ---------------- 3D tilt + count-up enhancements ---------------- */
+function applyTilt(el, max) {
+  el.addEventListener("mousemove", (e) => {
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${-py * max}deg) rotateY(${px * max}deg) translateY(-3px)`;
+  });
+  el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+}
+
+function countUp(el) {
+  const target = parseInt(el.textContent, 10);
+  if (isNaN(target) || target === 0) return;
+  let cur = 0;
+  const step = Math.max(1, Math.ceil(target / 18));
+  const timer = setInterval(() => {
+    cur += step;
+    if (cur >= target) { cur = target; clearInterval(timer); }
+    el.textContent = cur;
+  }, 28);
+}
+
+// Re-apply to dynamically rendered cards (dashboard stats, verdict).
+const enhanceObserver = new MutationObserver(() => {
+  document.querySelectorAll(".stat:not([data-enh])").forEach((el) => {
+    el.setAttribute("data-enh", "1");
+    applyTilt(el, 10);
+    const val = el.querySelector(".s-val");
+    if (val) countUp(val);
+  });
+  document.querySelectorAll(".verdict:not([data-enh])").forEach((el) => {
+    el.setAttribute("data-enh", "1");
+    applyTilt(el, 3);
+  });
+});
+enhanceObserver.observe(document.body, { childList: true, subtree: true });
