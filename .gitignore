@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime data (audit log is regenerated; starts empty)
+data/
+
+# Local test artifacts
+test_http.py
+test_out.txt
+
+# OS / editor
+.DS_Store
+.vscode/

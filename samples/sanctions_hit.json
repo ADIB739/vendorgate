@@ -1,0 +1,15 @@
+{
+  "company": {
+    "legal_name": "Redstar Logistics LLC",
+    "country": "United States",
+    "registration_number": "US-5567788"
+  },
+  "banking": {
+    "account_holder_name": "Redstar Logistics LLC",
+    "bank_country": "United States",
+    "swift": "CHASUS33"
+  },
+  "tax": { "tax_id": "55-1234567", "tax_country": "United States" },
+  "contact": { "email": "billing@redstar.example" },
+  "documents": [ { "type": "tax_certificate" }, { "type": "bank_letter" } ]
+}

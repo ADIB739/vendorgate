@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VendorGate — Vendor Onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">VG</div>
+        <div class="brand-text">
+          <strong>VendorGate</strong>
+          <span>Onboarding engine</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="new">
+          <span class="nav-ico">✚</span> New run
+        </button>
+        <button class="nav-item" data-view="live">
+          <span class="nav-ico">◉</span> Live run
+        </button>
+        <button class="nav-item" data-view="dashboard">
+          <span class="nav-ico">▦</span> Dashboard
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="legend-title">Decision logic</div>
+        <div class="legend"><span class="dot approved"></span> Approved · all checks pass</div>
+        <div class="legend"><span class="dot pending"></span> Pending · fixable issues</div>
+        <div class="legend"><span class="dot rejected"></span> Rejected · blocker found</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- ============ NEW RUN ============ -->
+      <section class="view" id="view-new">
+        <header class="view-head">
+          <div>
+            <h1>New vendor verification</h1>
+            <p>Submit a real input — a form, a PDF, a CSV batch, or just a prospect name — and watch it run through the pipeline.</p>
+          </div>
+        </header>
+
+        <div class="segmented" id="source-tabs">
+          <button class="seg active" data-src="form">Form</button>
+          <button class="seg" data-src="pdf">PDF</button>
+          <button class="seg" data-src="csv">CSV batch</button>
+          <button class="seg" data-src="name">Prospect name</button>
+        </div>
+
+        <!-- FORM input -->
+        <div class="panel src-panel" data-panel="form">
+          <div class="panel-row">
+            <label class="field-label">Load an example</label>
+            <select id="example-select" class="select">
+              <option value="">— choose a scenario —</option>
+              <option value="good">✓ Clean vendor (approved)</option>
+              <option value="name">⚠ Name mismatch (edge case)</option>
+              <option value="tax">⚠ Tax ID / country mismatch (edge case)</option>
+              <option value="jurisdiction">⚠ Three-country inconsistency (edge case)</option>
+              <option value="sanctions">⛔ Sanctions hit (edge case)</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <div class="fg"><label>Legal name</label><input id="f-legal" placeholder="Acme Logistics GmbH" /></div>
+            <div class="fg"><label>Trading name</label><input id="f-trading" placeholder="Acme" /></div>
+            <div class="fg"><label>Country</label><input id="f-country" placeholder="Germany" /></div>
+            <div class="fg"><label>Registration number</label><input id="f-reg" placeholder="HRB 12345" /></div>
+            <div class="fg wide"><label>Address</label><input id="f-address" placeholder="Hauptstrasse 1, Berlin" /></div>
+            <div class="fg"><label>Account holder</label><input id="f-holder" placeholder="Acme Logistics GmbH" /></div>
+            <div class="fg"><label>IBAN</label><input id="f-iban" placeholder="DE89370400440532013000" /></div>
+            <div class="fg"><label>Bank country</label><input id="f-bankcountry" placeholder="Germany" /></div>
+            <div class="fg"><label>SWIFT / BIC</label><input id="f-swift" placeholder="COBADEFFXXX" /></div>
+            <div class="fg"><label>Tax / VAT ID</label><input id="f-taxid" placeholder="DE123456789" /></div>
+            <div class="fg"><label>Tax country</label><input id="f-taxcountry" placeholder="Germany" /></div>
+            <div class="fg"><label>Email</label><input id="f-email" placeholder="ap@acme.de" /></div>
+            <div class="fg"><label>Phone</label><input id="f-phone" placeholder="+49 30 1234567" /></div>
+            <div class="fg"><label>Documents attached</label><input id="f-docs" placeholder="tax_certificate, bank_letter" /></div>
+          </div>
+        </div>
+
+        <!-- PDF input -->
+        <div class="panel src-panel hidden" data-panel="pdf">
+          <div class="dropzone" id="pdf-drop">
+            <div class="drop-ico">📄</div>
+            <div class="drop-main">Drop a vendor PDF here, or <span class="link">browse</span></div>
+            <div class="drop-sub">We extract text, pull out fields, and verify them. Try the generated samples in <code>samples/</code>.</div>
+            <input type="file" id="pdf-file" accept="application/pdf" hidden />
+          </div>
+          <div class="file-chip hidden" id="pdf-chip"></div>
+        </div>
+
+        <!-- CSV input -->
+        <div class="panel src-panel hidden" data-panel="csv">
+          <div class="dropzone" id="csv-drop">
+            <div class="drop-ico">▦</div>
+            <div class="drop-main">Drop a CSV of vendors, or <span class="link">browse</span></div>
+            <div class="drop-sub">Each row becomes its own run. Try <code>samples/vendors.csv</code>.</div>
+            <input type="file" id="csv-file" accept=".csv" hidden />
+          </div>
+          <div class="file-chip hidden" id="csv-chip"></div>
+        </div>
+
+        <!-- Name input -->
+        <div class="panel src-panel hidden" data-panel="name">
+          <div class="fg wide">
+            <label>Prospect name</label>
+            <input id="name-input" placeholder="e.g. Northwind Trading Ltd" />
+          </div>
+          <p class="hint">The minimum possible input. It runs the full pipeline and comes back <strong>Pending</strong> with a clean checklist of what's still needed.</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="run-btn">Run verification →</button>
+          <span class="err" id="new-err"></span>
+        </div>
+      </section>
+
+      <!-- ============ LIVE RUN ============ -->
+      <section class="view hidden" id="view-live">
+        <header class="view-head">
+          <div>
+            <h1>Live run</h1>
+            <p id="live-sub">Each stage executes in real time.</p>
+          </div>
+          <div class="live-vendor" id="live-vendor"></div>
+        </header>
+
+        <div class="live-wrap">
+          <ol class="stepper" id="stepper"></ol>
+
+          <div class="verdict hidden" id="verdict">
+            <div class="verdict-head">
+              <span class="status-badge" id="verdict-badge">—</span>
+              <span class="verdict-vendor" id="verdict-vendor"></span>
+            </div>
+            <div class="verdict-body">
+              <div class="verdict-col">
+                <h3>Reasoning <span class="count" id="findings-count"></span></h3>
+                <ul class="findings" id="verdict-findings"></ul>
+              </div>
+              <div class="verdict-col">
+                <h3>Message to vendor</h3>
+                <pre class="vendor-msg" id="verdict-message"></pre>
+                <button class="btn ghost small" id="copy-msg">Copy message</button>
+              </div>
+            </div>
+            <div class="verdict-foot">
+              <button class="btn ghost" id="to-dashboard">View in dashboard →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view hidden" id="view-dashboard">
+        <header class="view-head">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Every run, with status, reasoning and output — the audit trail.</p>
+          </div>
+          <button class="btn ghost" id="refresh-btn">↻ Refresh</button>
+        </header>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="toolbar">
+          <div class="filters" id="filters">
+            <button class="chip active" data-filter="ALL">All</button>
+            <button class="chip" data-filter="APPROVED">Approved</button>
+            <button class="chip" data-filter="PENDING">Pending</button>
+            <button class="chip" data-filter="REJECTED">Rejected</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="runs">
+            <thead>
+              <tr><th>Vendor</th><th>Source</th><th>Status</th><th>Findings</th><th>Review</th><th>When</th></tr>
+            </thead>
+            <tbody id="runs-body"></tbody>
+          </table>
+          <div class="empty hidden" id="runs-empty">No runs yet. Start one from <strong>New run</strong>.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Detail drawer -->
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="drawer hidden" id="drawer"></aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>

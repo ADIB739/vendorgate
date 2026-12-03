@@ -1,0 +1,15 @@
+{
+  "company": {
+    "legal_name": "Starfield Components GmbH",
+    "country": "Germany",
+    "registration_number": "HRB 55221"
+  },
+  "banking": {
+    "account_holder_name": "Starfield Components GmbH",
+    "iban": "DE89370400440532013000",
+    "bank_country": "Germany"
+  },
+  "tax": { "tax_id": "GB987654321", "tax_country": "Germany" },
+  "contact": { "email": "ap@starfield.de" },
+  "documents": [ { "type": "tax_certificate" }, { "type": "bank_letter" } ]
+}

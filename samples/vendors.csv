@@ -1,0 +1,7 @@
+legal_name,country,registration_number,account_holder,iban,bank_country,tax_id,tax_country,email,documents
+Acme Logistics GmbH,Germany,HRB12345,Acme Logistics GmbH,DE89370400440532013000,Germany,DE123456789,Germany,ap@acme.de,"tax_certificate,bank_letter"
+Blue Orchid Trading Ltd,United Kingdom,09876543,BO Holdings Overseas SA,GB33BUKB20201555555555,United Kingdom,GB123456789,United Kingdom,finance@blueorchid.co.uk,"tax_certificate,bank_letter"
+Starfield Components GmbH,Germany,HRB55221,Starfield Components GmbH,DE89370400440532013000,Germany,GB987654321,Germany,ap@starfield.de,"tax_certificate,bank_letter"
+Meridian Freight Ltd,Ireland,IE667788,Meridian Freight Ltd,NL91ABNA0417164300,Netherlands,DE123456789,Germany,ap@meridian.ie,"tax_certificate,bank_letter"
+Redstar Logistics LLC,United States,US-5567788,Redstar Logistics LLC,,United States,55-1234567,United States,billing@redstar.example,"tax_certificate,bank_letter"
+Northwind Trading Ltd,,,,,,,,,

@@ -1,0 +1,15 @@
+{
+  "company": {
+    "legal_name": "Meridian Freight Ltd",
+    "country": "Ireland",
+    "registration_number": "IE667788"
+  },
+  "banking": {
+    "account_holder_name": "Meridian Freight Ltd",
+    "iban": "NL91ABNA0417164300",
+    "bank_country": "Netherlands"
+  },
+  "tax": { "tax_id": "DE123456789", "tax_country": "Germany" },
+  "contact": { "email": "ap@meridian.ie" },
+  "documents": [ { "type": "tax_certificate" }, { "type": "bank_letter" } ]
+}

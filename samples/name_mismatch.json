@@ -1,0 +1,15 @@
+{
+  "company": {
+    "legal_name": "Blue Orchid Trading Ltd",
+    "country": "United Kingdom",
+    "registration_number": "09876543"
+  },
+  "banking": {
+    "account_holder_name": "BO Holdings Overseas SA",
+    "iban": "GB33BUKB20201555555555",
+    "bank_country": "United Kingdom"
+  },
+  "tax": { "tax_id": "GB123456789", "tax_country": "United Kingdom" },
+  "contact": { "email": "finance@blueorchid.co.uk" },
+  "documents": [ { "type": "tax_certificate" }, { "type": "bank_letter" } ]
+}

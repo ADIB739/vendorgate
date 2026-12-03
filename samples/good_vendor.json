@@ -1,0 +1,18 @@
+{
+  "company": {
+    "legal_name": "Acme Logistics GmbH",
+    "trading_name": "Acme",
+    "country": "Germany",
+    "registration_number": "HRB 12345",
+    "address": "Hauptstrasse 1, Berlin"
+  },
+  "banking": {
+    "account_holder_name": "Acme Logistics GmbH",
+    "iban": "DE89370400440532013000",
+    "bank_country": "Germany",
+    "swift": "COBADEFFXXX"
+  },
+  "tax": { "tax_id": "DE123456789", "tax_country": "Germany" },
+  "contact": { "email": "ap@acme.de", "phone": "+49 30 1234567" },
+  "documents": [ { "type": "tax_certificate" }, { "type": "bank_letter" } ]
+}
